@@ -15,7 +15,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 # Contraseña del modo administrador.
 # Si existe la variable de entorno ADMIN_PASSWORD se usa esa; si no, esta.
-CLAVE_ADMIN = os.environ.get("ADMIN_PASSWORD", "takis2009")
+CLAVE_ADMIN = os.environ.get("ADMIN_PASSWORD") or ""
 
 # Pantallas que puede usar un cliente. Todo lo demás (agregar, editar,
 # eliminar y películas registradas) es solo para el administrador.
@@ -27,7 +27,7 @@ PANTALLAS_CLIENTE = {
 # Pantallas que se pueden abrir sin iniciar sesión.
 # Los comprobantes son públicos porque el código QR apunta a ellos.
 PANTALLAS_PUBLICAS = {
-    "login", "registro", "static",
+    "login", "registro", "static", "service_worker",
     "comprobante_reserva", "comprobante_alimentos",
 }
 
@@ -161,7 +161,7 @@ def registrar_auth(app, usuarios):
 
         intento = request.form.get("clave_admin", "")
 
-        if compare_digest(intento.encode(), CLAVE_ADMIN.encode()):
+        if CLAVE_ADMIN and compare_digest(intento.encode(), CLAVE_ADMIN.encode()):
             session["admin"] = True
             session.pop("intentos_admin", None)
             flash("Modo administrador activado.", "success")

@@ -120,6 +120,8 @@ usuarios = base_datos["usuarios"]
 # =========================
 
 registrar_auth(app, usuarios)
+from smartpass import registrar_smartpass
+registrar_smartpass(app, reservas, compras_alimentos)
 
 
 # =========================
@@ -1904,6 +1906,12 @@ def servicio_no_disponible(error):
 # =========================
 # INICIAR APLICACIÓN
 # =========================
+
+@app.get('/sw.js')
+def service_worker():
+    response = app.send_static_file('sw.js')
+    response.headers['Cache-Control'] = 'no-cache'
+    return response
 
 if __name__ == "__main__":
     app.run(

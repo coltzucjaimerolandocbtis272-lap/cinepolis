@@ -19,7 +19,7 @@
             <hr>
 
             <p><strong>Folio:</strong> {{ folio }}</p>
-            <p><strong>Estado:</strong> {{ compra.estado }}</p>
+            <p><strong>Estado:</strong> {{ estado_smartpass(compra, "alimentos") }}</p>
 
             {% if compra.fecha_compra %}
                 <p>

@@ -68,6 +68,8 @@
   </style>
 
   {% block estilos %}{% endblock %}
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#003b71">
 </head>
 <body class="cine-body {% block bodyclase %}{% endblock %}">
 
@@ -112,6 +114,7 @@
         </ul>
 
         <ul class="navbar-nav align-items-lg-center gap-lg-2">
+{% if session.get('admin') %}<li class="nav-item"><a class="nav-link" href="/escaner">Escáner</a></li><li class="nav-item"><a class="nav-link" href="/tablero">Tablero</a></li>{% endif %}
           {% if session.get('admin') %}
           <li class="nav-item">
             <span class="cine-badge-admin">Administrador</span>
@@ -182,5 +185,6 @@
 
   <script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
   {% block scripts %}{% endblock %}
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(console.error);</script>
 </body>
 </html>
